@@ -1,0 +1,306 @@
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+
+export default function PrimarySchoolWebsite() {
+  const [uploadedFiles, setUploadedFiles] = useState({});
+  const [selectedSubject, setSelectedSubject] = useState('اللغة العربية');
+  const [search, setSearch] = useState('');
+
+  const subjects = [
+    {
+      title: 'اللغة العربية',
+      emoji: '📚',
+      color: 'bg-red-100',
+    },
+    {
+      title: 'الرياضيات',
+      emoji: '➕',
+      color: 'bg-green-100',
+    },
+    {
+      title: 'الإيقاظ العلمي',
+      emoji: '🔬',
+      color: 'bg-blue-100',
+    },
+    {
+      title: 'اللغة الفرنسية',
+      emoji: '🇫🇷',
+      color: 'bg-yellow-100',
+    },
+  ];
+
+  const lessons = {
+    'اللغة العربية': ['الحروف', 'القراءة', 'القواعد'],
+    الرياضيات: ['الجمع', 'الطرح', 'الهندسة'],
+    'الإيقاظ العلمي': ['الحيوانات', 'النباتات', 'الفضاء'],
+    'اللغة الفرنسية': ['Alphabet', 'Lecture', 'Exercices'],
+  };
+
+  const handleFileUpload = (subjectTitle, event) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      setUploadedFiles((prev) => ({
+        ...prev,
+        [subjectTitle]: file.name,
+      }));
+    }
+  };
+
+  const filteredLessons =
+    lessons[selectedSubject]?.filter((lesson) =>
+      lesson.toLowerCase().includes(search.toLowerCase())
+    ) || [];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-blue-50 to-yellow-50 font-sans relative overflow-hidden">
+      {/* Educational Background Decorations */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <motion.div
+          animate={{ y: [0, -15, 0] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="absolute top-10 left-10 text-8xl"
+        >
+          📚
+        </motion.div>
+
+        <motion.div
+          animate={{ rotate: [0, 10, -10, 0] }}
+          transition={{ duration: 5, repeat: Infinity }}
+          className="absolute top-32 right-20 text-7xl"
+        >
+          ✏️
+        </motion.div>
+
+        <motion.div
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
+          className="absolute bottom-20 left-20 text-8xl"
+        >
+          🎨
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="absolute bottom-32 right-10 text-7xl"
+        >
+          🔬
+        </motion.div>
+      </div>
+
+      {/* Header */}
+      <header className="bg-blue-600 text-white shadow-lg relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between">
+          <h1 className="text-3xl font-bold">🌟 مدرستي الجميلة</h1>
+
+          <nav className="flex gap-4 mt-4 md:mt-0 text-lg flex-wrap justify-center">
+            <a href="#" className="hover:text-yellow-300 transition">
+              الرئيسية
+            </a>
+            <a href="#subjects" className="hover:text-yellow-300 transition">
+              المواد
+            </a>
+            <a href="#lessons" className="hover:text-yellow-300 transition">
+              الدروس
+            </a>
+            <a href="#documents" className="hover:text-yellow-300 transition">
+              الوثائق
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="text-center py-16 px-6 relative z-10">
+        <motion.h2
+          animate={{ scale: [1, 1.03, 1] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="text-5xl font-extrabold text-blue-700 mb-6"
+        >
+          مرحبًا بكم في عالم التعلّم الممتع ✨
+        </motion.h2>
+
+        <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-9">
+          منصة تعليمية مخصصة لتلاميذ المرحلة الابتدائية تحتوي على دروس
+          وتمارين وقصص تعليمية بطريقة ممتعة وسهلة.
+        </p>
+
+        <button className="mt-8 bg-yellow-400 hover:bg-yellow-500 text-black px-8 py-4 rounded-2xl text-xl shadow-lg transition">
+          دخول التلميذ
+        </button>
+      </section>
+
+      {/* Subjects Section */}
+      <section
+        id="subjects"
+        className="max-w-6xl mx-auto px-6 py-10 relative z-10"
+      >
+        <h3 className="text-4xl font-bold text-center text-blue-700 mb-10">
+          المواد التعليمية
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {subjects.map((subjectItem, index) => (
+            <motion.div
+              key={index}
+              whileHover={{ scale: 1.05 }}
+              className={`${subjectItem.color} rounded-3xl p-6 shadow-lg text-center`}
+            >
+              <div className="text-6xl mb-4">{subjectItem.emoji}</div>
+
+              <h4 className="text-2xl font-bold text-gray-800">
+                {subjectItem.title}
+              </h4>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Lessons Platform */}
+      <section
+        id="lessons"
+        className="max-w-7xl mx-auto px-6 py-14 relative z-10"
+      >
+        <div className="bg-white rounded-3xl shadow-xl p-8">
+          <h3 className="text-4xl font-bold text-center text-blue-700 mb-10">
+            📘 منصة الدروس التعليمية
+          </h3>
+
+          <div className="flex flex-col md:flex-row gap-4 mb-8">
+            <select
+              value={selectedSubject}
+              onChange={(e) => setSelectedSubject(e.target.value)}
+              className="p-4 rounded-2xl border-2 border-blue-200 text-lg"
+            >
+              {subjects.map((subjectItem, index) => (
+                <option key={index} value={subjectItem.title}>
+                  {subjectItem.title}
+                </option>
+              ))}
+            </select>
+
+            <input
+              type="text"
+              placeholder="🔍 ابحث عن درس..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="flex-1 p-4 rounded-2xl border-2 border-blue-200 text-lg"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {filteredLessons.map((lesson, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ scale: 1.05 }}
+                className="bg-blue-50 rounded-2xl p-6 shadow-md text-center"
+              >
+                <div className="text-5xl mb-4">📖</div>
+
+                <h4 className="text-2xl font-bold text-blue-800 mb-4">
+                  {lesson}
+                </h4>
+
+                <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl transition">
+                  مشاهدة الدرس
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="bg-white py-14 mt-10 relative z-10">
+        <div className="max-w-6xl mx-auto px-6">
+          <h3 className="text-4xl font-bold text-center text-blue-700 mb-12">
+            ماذا يقدم الموقع؟
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-pink-100 p-8 rounded-3xl shadow-md text-center">
+              <div className="text-5xl mb-4">🎮</div>
+              <h4 className="text-2xl font-bold mb-3">ألعاب تعليمية</h4>
+              <p className="text-gray-700 leading-8">
+                تعلم بطريقة ممتعة وتفاعلية للأطفال.
+              </p>
+            </div>
+
+            <div className="bg-sky-100 p-8 rounded-3xl shadow-md text-center">
+              <div className="text-5xl mb-4">📝</div>
+              <h4 className="text-2xl font-bold mb-3">تمارين واختبارات</h4>
+              <p className="text-gray-700 leading-8">
+                تدريبات مبسطة تساعد التلميذ على الفهم.
+              </p>
+            </div>
+
+            <div className="bg-yellow-100 p-8 rounded-3xl shadow-md text-center">
+              <div className="text-5xl mb-4">📖</div>
+              <h4 className="text-2xl font-bold mb-3">قصص ومسرحيات</h4>
+              <p className="text-gray-700 leading-8">
+                محتوى تربوي ممتع لتنمية القراءة والخيال.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Document Management Section */}
+      <section
+        id="documents"
+        className="max-w-6xl mx-auto px-6 py-14 relative z-10"
+      >
+        <h3 className="text-4xl font-bold text-center text-blue-700 mb-10">
+          📂 إدارة الوثائق التعليمية
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {subjects.map((subjectItem, index) => (
+            <div
+              key={index}
+              className={`${subjectItem.color} rounded-3xl p-8 shadow-lg`}
+            >
+              <h4 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+                {subjectItem.title}
+              </h4>
+
+              <div className="bg-white rounded-2xl border-2 border-dashed border-gray-300 p-6 text-center">
+                <div className="text-5xl mb-4">📄</div>
+
+                <p className="text-gray-700 mb-4">
+                  أضف الدروس والوثائق الخاصة بالمادة
+                </p>
+
+                <input
+                  type="file"
+                  onChange={(event) =>
+                    handleFileUpload(subjectItem.title, event)
+                  }
+                  className="mb-4 block w-full text-sm text-gray-700"
+                />
+
+                {uploadedFiles[subjectItem.title] && (
+                  <p className="text-green-600 font-semibold mb-4">
+                    ✔ تم رفع الملف: {uploadedFiles[subjectItem.title]}
+                  </p>
+                )}
+
+                <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl shadow-md transition">
+                  رفع الوثيقة
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-700 text-white text-center py-6 mt-12 relative z-10">
+        <p className="text-lg">
+          © 2026 جميع الحقوق محفوظة | موقع مدرستي الجميلة
+        </p>
+      </footer>
+    </div>
+  );
+}
